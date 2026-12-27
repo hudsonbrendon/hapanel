@@ -25,7 +25,8 @@ jobs:
           node --check --input-type=module < telinha/app/panel/panel.js
           node --check --input-type=module < telinha/app/ui/ui.js
       - name: Same version everywhere
-        run: test "$(sed -n 's/^version: "\(.*\)"/\1/p' telinha/config.yaml)" = "$(cat firmware/version.txt)"
+        run: |
+          test "$(sed -n 's/^version: "\(.*\)"/\1/p' telinha/config.yaml)" = "$(cat firmware/version.txt)"
 
   lint:
     name: App lint
