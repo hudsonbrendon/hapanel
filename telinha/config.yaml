@@ -1,0 +1,19 @@
+name: Telinha
+version: "1.0.0"
+slug: telinha
+description: Turns a cheap ESP32 touch screen into a panel for your home
+url: https://github.com/hudsonbrendon/telinha
+image: ghcr.io/hudsonbrendon/telinha
+arch:
+  - aarch64
+  - amd64
+startup: application
+# The boards look for the app with a broadcast, which only reaches it on the host's own network.
+host_network: true
+homeassistant_api: true
+hassio_api: true
+ingress: true
+ingress_port: 0
+panel_icon: mdi:tablet-dashboard
+watchdog: tcp://[HOST]:47800
+tmpfs: true

@@ -1,0 +1,130 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: pip install aiohttp cryptography
+      - run: python tests/test_boards.py
+      - run: |
+          node --check --input-type=module < telinha/app/panel/panel.js
+          node --check --input-type=module < telinha/app/ui/ui.js
+      - name: Same version everywhere
+        run: test "$(sed -n 's/^version: "\(.*\)"/\1/p' telinha/config.yaml)" = "$(cat firmware/version.txt)"
+
+  lint:
+    name: App lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: frenck/action-addon-linter@v2.21
+        with:
+          path: ./telinha
+
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.0.3
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build
+        shell: bash
+        run: |
+          git config --global --add safe.directory '*'
+          . "$IDF_PATH/export.sh"
+          cd firmware && idf.py build
+          mkdir -p ../out && cd build
+          cp bootloader/bootloader.bin partition_table/partition-table.bin ota_data_initial.bin ../../out/
+          cp telinha.bin ../../out/guition-4848s040.bin
+          cat > ../../out/manifest.json <<END
+          {"name": "Telinha", "version": "$(cat ../version.txt)", "new_install_prompt_erase": false, "new_install_improv_wait_time": 15,
+           "builds": [{"chipFamily": "ESP32-S3", "parts": [
+             {"path": "bootloader.bin", "offset": 0}, {"path": "partition-table.bin", "offset": 32768},
+             {"path": "ota_data_initial.bin", "offset": 61440}, {"path": "guition-4848s040.bin", "offset": 131072}]}]}
+          END
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: out
+
+  app:
+    name: App (${{ matrix.arch }})
+    needs: [test, lint, firmware]
+    strategy:
+      matrix:
+        include:
+          - {arch: amd64, platform: linux/amd64, os: ubuntu-latest}
+          - {arch: aarch64, platform: linux/arm64, os: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: fw
+      - run: mkdir -p telinha/app/firmware && cp fw/guition-4848s040.bin telinha/app/firmware/
+      - name: Build and publish
+        env:
+          PUBLISH: ${{ github.event_name != 'pull_request' }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(cat firmware/version.txt)
+          image=ghcr.io/${{ github.repository }}
+          docker build --platform ${{ matrix.platform }} -t "$image:$version-${{ matrix.arch }}" \
+            --label io.hass.type=app --label io.hass.version="$version" --label io.hass.arch=${{ matrix.arch }} telinha
+          if [ "$PUBLISH" = true ]; then
+            echo "$TOKEN" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            docker push "$image:$version-${{ matrix.arch }}"
+          fi
+
+  publish:
+    name: Publish
+    if: github.event_name != 'pull_request'
+    needs: app
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: One image for every machine
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(cat firmware/version.txt)
+          image=ghcr.io/${{ github.repository }}
+          echo "$TOKEN" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker buildx imagetools create -t "$image:$version" -t "$image:latest" "$image:$version-amd64" "$image:$version-aarch64"
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: docs/firmware
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: pages
+        uses: actions/deploy-pages@v5

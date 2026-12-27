@@ -1,0 +1,9 @@
+__pycache__
+*.pyc
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+telinha/app/firmware/
+docs/firmware/
+.DS_Store

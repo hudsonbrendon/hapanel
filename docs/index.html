@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telinha: a touch panel for Home Assistant</title>
+<meta name="description" content="Turns a cheap 4-inch ESP32 touch screen into a panel for your Home Assistant. Install it from the browser.">
+<link rel="icon" href="icon.png">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0d1217;color:#f3f6f9;font:17px/1.55 Inter,Roboto,system-ui,sans-serif;padding:28px 20px 80px}
+main,header{max-width:980px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+header img{width:40px}header span{flex:1}
+button{font:inherit;cursor:pointer;border:0}
+#lang{background:none;color:#9aabba;font-size:15px;padding:8px}
+.top{display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:center;margin:48px auto 64px}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.top p{color:#b9c6d1;margin-top:18px;max-width:34em}
+.top img{width:100%;border-radius:28px;border:14px solid #05080a;box-shadow:0 0 0 1px #2b3946}
+h2{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+ol{list-style:none;padding:0;counter-reset:n;display:grid;gap:16px}
+li{counter-increment:n;background:#18212a;border-radius:20px;padding:24px 24px 24px 78px;position:relative}
+li::before{content:counter(n);position:absolute;left:24px;top:24px;width:34px;height:34px;border-radius:50%;background:#18bcf2;color:#04222c;font-weight:700;display:grid;place-items:center}
+li p{color:#b9c6d1;margin-bottom:14px;max-width:44em}li p:last-child{margin:0}
+a{color:#4fcdf6}
+.btn{background:#18bcf2;color:#04222c;font-weight:700;height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.warn{color:#ffc14d}
+footer{max-width:980px;margin:48px auto 0;color:#7f909f;font-size:14px}
+html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
+@media(max-width:800px){.top{grid-template-columns:1fr;gap:32px;margin:32px auto 44px}h1{font-size:34px}li{padding:70px 20px 22px}}
+</style>
+<header><img src="icon.png" alt=""><span>Telinha</span><button id="lang"></button></header>
+<main>
+  <section class="top">
+    <div>
+      <h1><span data-l="en">A touch panel for your Home Assistant</span><span data-l="pt">Uma tela de toque pro seu Home Assistant</span></h1>
+      <p data-l="en">A 4-inch screen that costs little, on the wall or on the desk, with your rooms, climate, energy, doors and scenes. Or your own dashboards. No YAML, no code.</p>
+      <p data-l="pt">Uma tela barata de 4 polegadas, na parede ou na mesa, com seus cômodos, clima, energia, portas e cenas. Ou os seus próprios dashboards. Sem YAML e sem programar.</p>
+    </div>
+    <img src="images/home.jpg" alt="" width="480" height="480">
+  </section>
+  <ol>
+    <li>
+      <h2><span data-l="en">Install the app in Home Assistant</span><span data-l="pt">Instale o app no Home Assistant</span></h2>
+      <p data-l="en">It draws the screens and has the settings page. You can try everything there before buying the board. Needs Home Assistant OS on a 64-bit machine.</p>
+      <p data-l="pt">É ele que desenha as telas e tem a página de configuração. Dá pra experimentar tudo lá antes de comprar a placa. Precisa do Home Assistant OS numa máquina de 64 bits.</p>
+      <a class="btn" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Ftelinha"><span data-l="en">Add to my Home Assistant</span><span data-l="pt">Adicionar ao meu Home Assistant</span></a>
+    </li>
+    <li>
+      <h2><span data-l="en">Get the board</span><span data-l="pt">Compre a placa</span></h2>
+      <p data-l="en"><b>Guition ESP32-S3-4848S040</b>, 4 inches, 480×480, capacitive touch, 16 MB flash and 8 MB PSRAM. Search for that name on AliExpress. Other boards will not work yet.</p>
+      <p data-l="pt"><b>Guition ESP32-S3-4848S040</b>, 4 polegadas, 480×480, toque capacitivo, 16 MB de flash e 8 MB de PSRAM. Procure por esse nome no AliExpress. Outras placas ainda não funcionam.</p>
+    </li>
+    <li>
+      <h2><span data-l="en">Install it on the board</span><span data-l="pt">Instale na placa</span></h2>
+      <p data-l="en">Plug the board into this computer with a USB-C <b>data</b> cable, press the button, choose the port with “CH340” or “USB Serial” in its name, and give it your Wi-Fi (2.4 GHz). This replaces whatever is on the board.</p>
+      <p data-l="pt">Ligue a placa neste computador com um cabo USB-C de <b>dados</b>, aperte o botão, escolha a porta com “CH340” ou “USB Serial” no nome e informe o seu Wi-Fi (2,4 GHz). Isso substitui o que estiver na placa.</p>
+      <esp-web-install-button manifest="firmware/manifest.json">
+        <button class="btn" slot="activate"><span data-l="en">Install on the board</span><span data-l="pt">Instalar na placa</span></button>
+        <p class="warn" slot="unsupported"><span data-l="en">This browser cannot talk to the board. Open this page in Chrome or Edge on a computer.</span><span data-l="pt">Este navegador não conversa com a placa. Abra esta página no Chrome ou no Edge, num computador.</span></p>
+        <p class="warn" slot="not-allowed"><span data-l="en">Open this page over https.</span><span data-l="pt">Abra esta página por https.</span></p>
+      </esp-web-install-button>
+    </li>
+    <li>
+      <h2><span data-l="en">Check the code</span><span data-l="pt">Confira o código</span></h2>
+      <p data-l="en">The board finds your Home Assistant by itself and shows six digits. Open Telinha in the sidebar: if the same digits are there, press “Yes, add it”. From now on it only needs power, and it updates itself.</p>
+      <p data-l="pt">A placa acha o seu Home Assistant sozinha e mostra seis números. Abra o Telinha na barra lateral: se os mesmos números estiverem lá, aperte “Sim, adicionar”. Daí em diante ela só precisa de energia, e se atualiza sozinha.</p>
+    </li>
+  </ol>
+</main>
+<footer><span data-l="en">Open source: <a href="https://github.com/hudsonbrendon/telinha">code and help on GitHub</a>. An independent project, not made or endorsed by Home Assistant, the Open Home Foundation or Guition.</span><span data-l="pt">Código aberto: <a href="https://github.com/hudsonbrendon/telinha">código e ajuda no GitHub</a>. Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition.</span></footer>
+<script>
+const h = document.documentElement, b = document.querySelector('#lang');
+const set = (l) => { h.lang = l; b.textContent = l === 'en' ? 'Português' : 'English'; };
+set(navigator.language.startsWith('pt') ? 'pt-BR' : 'en');
+b.onclick = () => set(h.lang === 'en' ? 'pt-BR' : 'en');
+</script>
