@@ -10,6 +10,7 @@ COPY app /app
 
 ENV PYTHONUNBUFFERED=1 CHROMIUM_FLAGS="--disable-gpu"
 # No s6 here: one program, and Docker's own init looks after what Chromium leaves behind.
+HEALTHCHECK --interval=60s --timeout=5s --start-period=60s CMD ["bash", "-c", "</dev/tcp/127.0.0.1/47800"]
 ENTRYPOINT []
 CMD ["python3", "/app/main.py"]
 
