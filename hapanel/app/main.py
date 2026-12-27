@@ -101,7 +101,9 @@ class App:
         real = real or device
         t = await self.browser.tab(480, 480, self.info["timezone"])
         self.pages[device] = {"tab": t, "device": real, "ws": None}
-        await t.open(f"http://127.0.0.1:{self.inner_port}/__hapanel/{self.secret}/index.html#{device}")
+        turn = self.store.device(real)["display"].get("turn") if device == real else 0      # the preview is always upright
+        page = f"turned.html#{device}/{turn}" if turn else f"index.html#{device}"
+        await t.open(f"http://127.0.0.1:{self.inner_port}/__hapanel/{self.secret}/{page}")
         return t
 
     def known(self, r):
@@ -235,6 +237,7 @@ class App:
         d, new = self.store.device(i), await r.json()
         if d is None:
             raise web.HTTPNotFound()
+        turn = d["display"].get("turn", 0)
         try:
             if "name" in new:
                 d["name"] = str(new["name"]).strip()[:40] or d["name"]
@@ -245,6 +248,8 @@ class App:
         except (ValueError, TypeError, AttributeError) as e:
             raise web.HTTPBadRequest(text=str(e)) from e
         self.store.save()
+        if i != "preview" and d["display"].get("turn", 0) != turn:
+            self.boards.drop(i)         # it comes back in a second, turned
         await self.push(i)
         return web.json_response({})
 

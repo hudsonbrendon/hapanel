@@ -22,6 +22,7 @@
 - **You can try it before buying anything.** The preview is the real thing.
 - **Several panels**, each with its own screens.
 - Dims at night, rests when nobody is around (with a big clock, if you like) and wakes with a touch that does not press anything by accident.
+- The picture turns 90°, 180° or 270°, to suit where the cable comes out.
 - Locks, gates and garage doors need to be **held** to open.
 - Everything stays in your network. The board updates itself.
 
@@ -39,6 +40,8 @@
 1. **The app.** [![Add the repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel) Then install **HAPanel**, start it and turn on *Show in sidebar*.
 2. **The board.** Open the [install page](https://hudsonbrendon.github.io/hapanel/) in Chrome or Edge, plug the board in, press *Install on the board* and give it your Wi-Fi.
 3. **The code.** The board finds Home Assistant and shows six digits. Open HAPanel in the sidebar and press *Yes, add it* if they match.
+
+To stand it on a desk, print [the stand](docs/case): one piece, no supports, 1 h 45 min and 47 g of PLA.
 
 The [app's documentation](hapanel/DOCS.md) explains the screens, dashboards and what to do when something does not work.
 

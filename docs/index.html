@@ -1,79 +1,202 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HAPanel: a touch panel for Home Assistant</title>
-<meta name="description" content="Turns a cheap 4-inch ESP32 touch screen into a panel for your Home Assistant. Install it from the browser.">
+<meta name="description" content="Turns a 4-inch ESP32 touch screen into a panel for your Home Assistant. Install it from the browser, print the stand it sits in.">
+<meta property="og:title" content="HAPanel: a touch panel for Home Assistant">
+<meta property="og:description" content="Your whole home on a 4-inch screen. No YAML, no code.">
+<meta property="og:image" content="https://hudsonbrendon.github.io/hapanel/film/closing.webp">
 <link rel="icon" href="icon.png">
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
-<style>
-*{box-sizing:border-box;margin:0}
-body{background:#0d1217;color:#f3f6f9;font:17px/1.55 Inter,Roboto,system-ui,sans-serif;padding:28px 20px 80px}
-main,header{max-width:980px;margin:0 auto}
-header{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
-header img{width:40px}header span{flex:1}
-button{font:inherit;cursor:pointer;border:0}
-#lang{background:none;color:#9aabba;font-size:15px;padding:8px}
-.top{display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:center;margin:48px auto 64px}
-h1{font-size:44px;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-.top p{color:#b9c6d1;margin-top:18px;max-width:34em}
-.top img{width:100%;height:auto;border-radius:28px;border:14px solid #05080a;box-shadow:0 0 0 1px #2b3946}
-h2{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
-ol{list-style:none;padding:0;counter-reset:n;display:grid;gap:16px}
-li{counter-increment:n;background:#18212a;border-radius:20px;padding:24px 24px 24px 78px;position:relative}
-li::before{content:counter(n);position:absolute;left:24px;top:24px;width:34px;height:34px;border-radius:50%;background:#18bcf2;color:#04222c;font-weight:700;display:grid;place-items:center}
-li p{color:#b9c6d1;margin-bottom:14px;max-width:44em}li p:last-child{margin:0}
-a{color:#4fcdf6}
-.btn{background:#18bcf2;color:#04222c;font-weight:700;height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;text-decoration:none}
-.btn:hover{filter:brightness(1.1)}
-.warn{color:#ffc14d}
-footer{max-width:980px;margin:48px auto 0;color:#7f909f;font-size:14px}
-html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
-@media(max-width:800px){.top{grid-template-columns:1fr;gap:32px;margin:32px auto 44px}h1{font-size:34px}li{padding:70px 20px 22px}}
-</style>
-<header><img src="icon.png" alt=""><span>HAPanel</span><button id="lang"></button></header>
-<main>
-  <section class="top">
-    <div>
-      <h1><span data-l="en">A touch panel for your Home Assistant</span><span data-l="pt">Uma tela de toque pro seu Home Assistant</span></h1>
-      <p data-l="en">A 4-inch screen that costs little, on the wall or on the desk, with your rooms, climate, energy, doors and scenes. Or your own dashboards. No YAML, no code.</p>
-      <p data-l="pt">Uma tela barata de 4 polegadas, na parede ou na mesa, com seus cômodos, clima, energia, portas e cenas. Ou os seus próprios dashboards. Sem YAML e sem programar.</p>
-    </div>
-    <img src="images/home.jpg" alt="" width="480" height="480">
-  </section>
-  <ol>
-    <li>
-      <h2><span data-l="en">Install the app in Home Assistant</span><span data-l="pt">Instale o app no Home Assistant</span></h2>
-      <p data-l="en">It draws the screens and has the settings page. You can try everything there before buying the board. Needs Home Assistant OS on a 64-bit machine.</p>
-      <p data-l="pt">É ele que desenha as telas e tem a página de configuração. Dá pra experimentar tudo lá antes de comprar a placa. Precisa do Home Assistant OS numa máquina de 64 bits.</p>
-      <a class="btn" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel"><span data-l="en">Add to my Home Assistant</span><span data-l="pt">Adicionar ao meu Home Assistant</span></a>
-    </li>
-    <li>
-      <h2><span data-l="en">Get the board</span><span data-l="pt">Compre a placa</span></h2>
-      <p data-l="en"><b>Guition ESP32-S3-4848S040</b>, 4 inches, 480×480, capacitive touch, 16 MB flash and 8 MB PSRAM. Search for that name on AliExpress. Other boards will not work yet.</p>
-      <p data-l="pt"><b>Guition ESP32-S3-4848S040</b>, 4 polegadas, 480×480, toque capacitivo, 16 MB de flash e 8 MB de PSRAM. Procure por esse nome no AliExpress. Outras placas ainda não funcionam.</p>
-    </li>
-    <li>
-      <h2><span data-l="en">Install it on the board</span><span data-l="pt">Instale na placa</span></h2>
-      <p data-l="en">Plug the board into this computer with a USB-C <b>data</b> cable, press the button, choose the port with “CH340” or “USB Serial” in its name, and give it your Wi-Fi (2.4 GHz). This replaces whatever is on the board.</p>
-      <p data-l="pt">Ligue a placa neste computador com um cabo USB-C de <b>dados</b>, aperte o botão, escolha a porta com “CH340” ou “USB Serial” no nome e informe o seu Wi-Fi (2,4 GHz). Isso substitui o que estiver na placa.</p>
-      <esp-web-install-button manifest="firmware/manifest.json">
-        <button class="btn" slot="activate"><span data-l="en">Install on the board</span><span data-l="pt">Instalar na placa</span></button>
-        <p class="warn" slot="unsupported"><span data-l="en">This browser cannot talk to the board. Open this page in Chrome or Edge on a computer.</span><span data-l="pt">Este navegador não conversa com a placa. Abra esta página no Chrome ou no Edge, num computador.</span></p>
-        <p class="warn" slot="not-allowed"><span data-l="en">Open this page over https.</span><span data-l="pt">Abra esta página por https.</span></p>
-      </esp-web-install-button>
-    </li>
-    <li>
-      <h2><span data-l="en">Check the code</span><span data-l="pt">Confira o código</span></h2>
-      <p data-l="en">The board finds your Home Assistant by itself and shows six digits. Open HAPanel in the sidebar: if the same digits are there, press “Yes, add it”. From now on it only needs power, and it updates itself.</p>
-      <p data-l="pt">A placa acha o seu Home Assistant sozinha e mostra seis números. Abra o HAPanel na barra lateral: se os mesmos números estiverem lá, aperte “Sim, adicionar”. Daí em diante ela só precisa de energia, e se atualiza sozinha.</p>
-    </li>
-  </ol>
-</main>
-<footer><span data-l="en">Open source: <a href="https://github.com/hudsonbrendon/hapanel">code and help on GitHub</a>. An independent project, not made or endorsed by Home Assistant, the Open Home Foundation or Guition.</span><span data-l="pt">Código aberto: <a href="https://github.com/hudsonbrendon/hapanel">código e ajuda no GitHub</a>. Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition.</span></footer>
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <script>
-const h = document.documentElement, b = document.querySelector('#lang');
-const set = (l) => { h.lang = l; b.textContent = l === 'en' ? 'Português' : 'English'; };
-set(navigator.language.startsWith('pt') ? 'pt-BR' : 'en');
-b.onclick = () => set(h.lang === 'en' ? 'pt-BR' : 'en');
+{
+  const h = document.documentElement, s = (k) => { try { return localStorage[k]; } catch { return null; } };
+  h.lang = s('lang') || (navigator.language.startsWith('pt') ? 'pt-BR' : 'en');
+  h.dataset.theme = s('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
 </script>
+<script type="module" src="site.js"></script>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<header class="header">
+  <div class="header-bar">
+    <a href="#top" class="logo"><img src="icon.png" alt="" width="34" height="34"><span>HAPanel</span></a>
+    <nav class="nav" id="menu">
+      <a href="#build"><span data-l="en">Screens</span><span data-l="pt">Telas</span></a>
+      <a href="#dash"><span data-l="en">Dashboards</span><span data-l="pt">Dashboards</span></a>
+      <a href="#case"><span data-l="en">3D stand</span><span data-l="pt">Suporte 3D</span></a>
+      <a href="#install"><span data-l="en">Install</span><span data-l="pt">Instalar</span></a>
+      <a href="#faq"><span data-l="en">Questions</span><span data-l="pt">Dúvidas</span></a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="lang" class="lang"><span data-l="en" lang="pt-BR">Português</span><span data-l="pt" lang="en">English</span></button>
+      <button type="button" id="theme" class="icon-btn" aria-label="Theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></g></svg></button>
+      <a href="#install" class="btn btn-primary btn-sm"><span data-l="en">Install</span><span data-l="pt">Instalar</span></a>
+      <button type="button" id="open" class="icon-btn menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="story">
+  <div class="stage">
+    <div class="film-mask"><div class="film" aria-hidden="true">
+      <div class="plane">
+        <div class="screen" data-screen="hero" data-on="true"><i class="shot home"></i></div>
+        <div class="screen" data-screen="build"></div>
+        <div class="screen" data-screen="dash"></div>
+        <div class="screen" data-screen="touch"><i class="shot light"></i><div class="slider"><div></div><b></b></div><small class="pct"></small></div>
+        <div class="screen" data-screen="night"><i class="shot clock"></i></div>
+        <div class="screen" data-screen="case"><i class="shot home"></i></div>
+      </div>
+      <canvas></canvas>
+      <noscript><img src="film/lg/0030.webp" alt=""></noscript>
+    </div></div>
+
+    <div class="chapter chapter-hero" data-chapter="hero">
+      <h1><span data-l="en">Your whole home on a 4‑inch screen.</span><span data-l="pt">A casa inteira numa tela de 4 polegadas.</span></h1>
+      <p data-l="en">HAPanel turns a small ESP32 board into a touch panel for your Home Assistant. No YAML, no code.</p>
+      <p data-l="pt">O HAPanel transforma uma plaquinha ESP32 em painel de toque do seu Home Assistant. Sem YAML e sem programar.</p>
+      <div class="chapter-actions">
+        <a href="#install" class="btn btn-primary"><span data-l="en">Install it</span><span data-l="pt">Instalar</span></a>
+        <a href="https://github.com/hudsonbrendon/hapanel" class="text-link"><span data-l="en">Code on GitHub</span><span data-l="pt">Código no GitHub</span></a>
+      </div>
+    </div>
+
+    <div class="chapter" data-chapter="build">
+      <h2><span data-l="en">It puts itself together.</span><span data-l="pt">Ela se monta sozinha.</span></h2>
+      <p data-l="en">Rooms, climate, energy, doors and scenes come straight from your Home Assistant. Turn the board on and your home is already there.</p>
+      <p data-l="pt">Cômodos, clima, energia, portas e cenas vêm direto do seu Home Assistant. Ligou a placa, a casa já está lá.</p>
+    </div>
+
+    <div class="chapter" data-chapter="dash">
+      <h2><span data-l="en">Your dashboards fit too.</span><span data-l="pt">Seus dashboards também cabem.</span></h2>
+      <p data-l="en">Any dashboard you already have becomes one more button in the menu, with your cards just as you made them.</p>
+      <p data-l="pt">Qualquer dashboard que você já tem vira mais um botão no menu, com os cartões do jeito que você fez.</p>
+    </div>
+
+    <div class="chapter has-feats" data-chapter="touch">
+      <h2><span data-l="en">Touch it, and the house answers.</span><span data-l="pt">Tocou, a casa responde.</span></h2>
+      <ul class="feats">
+        <li><strong><span data-l="en">Lights</span><span data-l="pt">Luzes</span></strong><p data-l="en">One tap turns them on. The button beside it opens brightness and colour.</p><p data-l="pt">Um toque acende. O botão do lado abre brilho e cor.</p></li>
+        <li><strong><span data-l="en">Climate</span><span data-l="pt">Clima</span></strong><p data-l="en">Plus and minus, with the room's temperature in sight.</p><p data-l="pt">Mais e menos, com a temperatura do cômodo à vista.</p></li>
+        <li><strong><span data-l="en">Doors</span><span data-l="pt">Portas</span></strong><p data-l="en">Locking takes a tap. Unlocking asks you to hold, so nobody does it by accident.</p><p data-l="pt">Trancar é um toque. Pra abrir tem que segurar, e ninguém abre sem querer.</p></li>
+      </ul>
+    </div>
+
+    <div class="chapter" data-chapter="night">
+      <h2><span data-l="en">At night, it is a clock.</span><span data-l="pt">De noite, vira relógio.</span></h2>
+      <p data-l="en">Left alone, it dims and shows only the time. One tap brings the house back.</p>
+      <p data-l="pt">Sem ninguém mexendo, ela baixa o brilho e mostra só a hora. Um toque traz a casa de volta.</p>
+    </div>
+
+    <div class="chapter has-feats" data-chapter="case">
+      <h2><span data-l="en">Print it a stand.</span><span data-l="pt">Imprima um suporte pra ela.</span></h2>
+      <ul class="feats">
+        <li><strong><span data-l="en">The board goes in from the front</span><span data-l="pt">A placa entra pela frente</span></strong><p data-l="en">No glue and no screws: small ribs hold it in place.</p><p data-l="pt">Sem cola e sem parafuso: umas nervurinhas seguram ela no lugar.</p></li>
+        <li><strong><span data-l="en">The cable goes in at the side</span><span data-l="pt">O cabo entra pela lateral</span></strong><p data-l="en">The opening takes the whole plug, up to 13 × 8 mm, and the wire goes behind.</p><p data-l="pt">A abertura aceita o plugue inteiro, de até 13 × 8 mm, e o fio vai por trás.</p></li>
+        <li><strong><span data-l="en">One piece, no supports</span><span data-l="pt">Uma peça só</span></strong><p data-l="en">1 h 45 min and 47 g of PLA on a common printer.</p><p data-l="pt">1h45 e 47 g de PLA numa impressora comum, sem apoio nenhum pra arrancar depois.</p></li>
+      </ul>
+      <a href="case/hapanel-stand.stl" download class="btn btn-primary"><span data-l="en">Download the STL</span><span data-l="pt">Baixar o STL</span></a>
+    </div>
+
+    <nav class="rail" aria-label="Chapters"></nav>
+  </div>
+</section>
+
+<section id="install" class="section">
+  <div class="container">
+    <h2 class="section-title"><span data-l="en">Up and running in four steps.</span><span data-l="pt">Funcionando em quatro passos.</span></h2>
+    <ol class="steps">
+      <li>
+        <h3><span data-l="en">Install the app in Home Assistant</span><span data-l="pt">Instale o app no Home Assistant</span></h3>
+        <div>
+          <p data-l="en">It draws the screens and has the settings page. You can try everything there before buying the board.</p>
+          <p data-l="pt">É ele que desenha as telas e tem a página de configuração. Dá pra experimentar tudo lá antes de comprar a placa.</p>
+          <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel"><span data-l="en">Add to my Home Assistant</span><span data-l="pt">Adicionar ao meu Home Assistant</span></a>
+        </div>
+      </li>
+      <li>
+        <h3><span data-l="en">Get the board</span><span data-l="pt">Compre a placa</span></h3>
+        <div>
+          <p data-l="en">Search AliExpress for <b>Guition ESP32-S3-4848S040</b>: 4 inches, 480×480, capacitive touch, 16 MB flash and 8 MB PSRAM. Other boards will not work yet.</p>
+          <p data-l="pt">Procure no AliExpress por <b>Guition ESP32-S3-4848S040</b>: 4 polegadas, 480×480, toque capacitivo, 16 MB de flash e 8 MB de PSRAM. Outras placas ainda não funcionam.</p>
+        </div>
+      </li>
+      <li>
+        <h3><span data-l="en">Install it on the board</span><span data-l="pt">Instale na placa</span></h3>
+        <div>
+          <p data-l="en">Plug the board into this computer with a USB‑C <b>data</b> cable, press the button, choose the port with “CH340” or “USB Serial” in its name, and give it your Wi-Fi. This replaces whatever is on the board.</p>
+          <p data-l="pt">Ligue a placa neste computador com um cabo USB‑C de <b>dados</b>, aperte o botão, escolha a porta com “CH340” ou “USB Serial” no nome e informe o seu Wi-Fi. Isso substitui o que estiver na placa.</p>
+          <esp-web-install-button manifest="firmware/manifest.json">
+            <button class="btn btn-primary" slot="activate"><span data-l="en">Install on the board</span><span data-l="pt">Instalar na placa</span></button>
+            <p class="warn" slot="unsupported"><span data-l="en">This browser cannot talk to the board. Open this page in Chrome or Edge on a computer.</span><span data-l="pt">Este navegador não conversa com a placa. Abra esta página no Chrome ou no Edge, num computador.</span></p>
+            <p class="warn" slot="not-allowed"><span data-l="en">Open this page over https.</span><span data-l="pt">Abra esta página por https.</span></p>
+          </esp-web-install-button>
+        </div>
+      </li>
+      <li>
+        <h3><span data-l="en">Check the code</span><span data-l="pt">Confira o código</span></h3>
+        <div>
+          <p data-l="en">The board finds your Home Assistant by itself and shows six digits. Open HAPanel in the sidebar: if the same digits are there, press “Yes, add it”. From now on it only needs power, and it updates itself.</p>
+          <p data-l="pt">A placa acha o seu Home Assistant sozinha e mostra seis números. Abra o HAPanel na barra lateral: se os mesmos números estiverem lá, aperte “Sim, adicionar”. Daí em diante ela só precisa de energia, e se atualiza sozinha.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" class="section faq">
+  <div class="container faq-layout">
+    <h2 class="section-title"><span data-l="en">Questions</span><span data-l="pt">Dúvidas</span></h2>
+    <div>
+      <details name="faq" open><summary><span data-l="en">What do I need?</span><span data-l="pt">Do que eu preciso?</span></summary>
+        <p data-l="en">Home Assistant OS on a 64-bit machine (Raspberry Pi 4 or 5, mini PC, virtual machine), the board, a USB‑C data cable and 2.4 GHz Wi-Fi.</p>
+        <p data-l="pt">Home Assistant OS numa máquina de 64 bits (Raspberry Pi 4 ou 5, mini PC, máquina virtual), a placa, um cabo USB‑C de dados e Wi-Fi de 2,4 GHz.</p></details>
+      <details name="faq"><summary><span data-l="en">Does it use the internet?</span><span data-l="pt">Usa a internet?</span></summary>
+        <p data-l="en">No. Everything happens between the board and your Home Assistant, inside your home, and only a board you accepted can get in.</p>
+        <p data-l="pt">Não. Tudo acontece entre a placa e o seu Home Assistant, dentro de casa, e só a placa que você aceitou consegue entrar.</p></details>
+      <details name="faq"><summary><span data-l="en">Can I have more than one?</span><span data-l="pt">Posso ter mais de uma?</span></summary>
+        <p data-l="en">Yes. Each panel has its own name and its own screens, and you can copy the screens from one to another.</p>
+        <p data-l="pt">Pode. Cada tela tem o próprio nome e as próprias páginas, e dá pra copiar de uma pra outra.</p></details>
+      <details name="faq"><summary><span data-l="en">The picture is sideways in the stand. Now what?</span><span data-l="pt">A imagem ficou de lado no suporte. E agora?</span></summary>
+        <p data-l="en">The cable goes in on the right. In the HAPanel page, open your panel and choose “Turn the picture”.</p>
+        <p data-l="pt">O cabo entra pela direita. Na página do HAPanel, abra a sua tela e escolha “Girar a imagem”.</p></details>
+      <details name="faq"><summary><span data-l="en">Was the stand tested?</span><span data-l="pt">O suporte já foi testado?</span></summary>
+        <p data-l="en">It has been printed once, in PLA, and the fit is still being checked. If yours comes out tight or loose, tell us on GitHub. The source file is <a href="case/stand.py">here</a>, and there is a <a href="case/hapanel-stand.step">STEP</a> too.</p>
+        <p data-l="pt">Já foi impresso uma vez, em PLA, e o encaixe ainda está sendo conferido. Se o seu sair justo ou folgado, conte pra gente no GitHub. O arquivo de origem está <a href="case/stand.py">aqui</a>, e tem o <a href="case/hapanel-stand.step">STEP</a> também.</p></details>
+      <details name="faq"><summary><span data-l="en">Does it play sound or listen?</span><span data-l="pt">Ela toca som ou escuta?</span></summary>
+        <p data-l="en">No. The board has no microphone, and HAPanel does not use the speaker connector.</p>
+        <p data-l="pt">Não. A placa não tem microfone, e o HAPanel não usa o conector de alto-falante.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="closing">
+  <img src="film/closing.webp" alt="" width="1280" height="1280" loading="lazy">
+  <div>
+    <h2><span data-l="en">Give your home a face.</span><span data-l="pt">Dê uma cara pra sua casa.</span></h2>
+    <a href="#install" class="btn btn-light"><span data-l="en">Install HAPanel</span><span data-l="pt">Instalar o HAPanel</span></a>
+    <ul data-l="en"><li>Free</li><li>Open source</li><li>Works offline</li></ul>
+    <ul data-l="pt"><li>De graça</li><li>Código aberto</li><li>Funciona sem internet</li></ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <a href="#top" class="logo"><img src="icon.png" alt="" width="40" height="40">HAPanel</a>
+      <div class="footer-links"><a href="https://github.com/hudsonbrendon/hapanel">GitHub</a><a href="https://github.com/hudsonbrendon/hapanel/issues"><span data-l="en">Help</span><span data-l="pt">Ajuda</span></a><a href="https://github.com/hudsonbrendon/hapanel/releases"><span data-l="en">Versions</span><span data-l="pt">Versões</span></a></div>
+    </div>
+    <hr>
+    <p data-l="en">An independent project, not made or endorsed by Home Assistant, the Open Home Foundation or Guition. The Home Assistant logo is by the Open Home Foundation, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    <p data-l="pt">Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition. O logo do Home Assistant é da Open Home Foundation, sob <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

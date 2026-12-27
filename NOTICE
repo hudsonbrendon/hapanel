@@ -15,3 +15,6 @@ The text in the board's screens is set in Inter, under the SIL Open Font License
 
 The firmware uses ESP-IDF (Apache License 2.0) and esp_new_jpeg by Espressif, whose licence allows
 its use on Espressif products only.
+
+The site is set in Funnel Display and Funnel Sans, under the SIL Open Font License 1.1.
+film/icons has icons by Lucide (ISC License, https://lucide.dev/license) and Material Design Icons (Apache License 2.0).

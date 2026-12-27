@@ -443,7 +443,7 @@ static bool work(int s, const uint8_t ns[16])
 
 static void network(void *arg)
 {
-    int64_t seen = esp_timer_get_time();
+    int64_t seen = esp_timer_get_time() + 11000000;     /* starting up: Wi-Fi can take 7 s, let the logo stay up to 15 */
     uint32_t avoid = 0;
     int strangers = 0;
     vTaskDelay(pdMS_TO_TICKS(LOGO_MS));

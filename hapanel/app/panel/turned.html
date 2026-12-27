@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;overflow:hidden;background:#0d1217}iframe{display:block;border:0;width:480px;height:480px}</style>
+<iframe></iframe>
+<script>
+const [device, turn] = location.hash.slice(1).split('/'), f = document.querySelector('iframe');
+f.style.transform = `rotate(${+turn}deg)`; f.src = `index.html#${device}`;
+</script>

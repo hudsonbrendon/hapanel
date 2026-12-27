@@ -24,6 +24,7 @@ jobs:
       - run: |
           node --check --input-type=module < hapanel/app/panel/panel.js
           node --check --input-type=module < hapanel/app/ui/ui.js
+          node --check --input-type=module < docs/site.js
       - name: Same version everywhere
         run: |
           test "$(sed -n 's/^version: "\(.*\)"/\1/p' hapanel/config.yaml)" = "$(cat firmware/version.txt)"
@@ -123,6 +124,12 @@ jobs:
         with:
           name: firmware
           path: docs/firmware
+      - name: The film of the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site-film -R ${{ github.repository }} -p film.tar.gz -O - | tar xz -C docs
+          test -s docs/film/lg/0380.webp && test -s docs/film/closing.webp
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

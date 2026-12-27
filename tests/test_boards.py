@@ -160,6 +160,8 @@ async def main(tmp):
         except ValueError:
             continue
         raise AssertionError(bad)
+    turns = {90: 90, 270: 270, 45: 0, "90": 0, None: 0}
+    assert {t: store.clean_display({"turn": t})["turn"] for t in turns} == turns
     h = ha.house([{"area_id": "k", "name": "Kitchen"}], [{"entity_id": "light.a", "device_id": "d"}, {"entity_id": "sensor.b", "entity_category": "diagnostic"}, {"entity_id": "light.c", "hidden_by": "user"}],
                  [{"id": "d", "area_id": "k"}], [{"entity_id": e, "attributes": {}, "state": "on"} for e in ("light.a", "sensor.b", "light.c", "zone.home")])
     assert [(e["id"], e["area"]) for e in h["entities"]] == [("light.a", "k")]

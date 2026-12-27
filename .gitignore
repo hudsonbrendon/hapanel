@@ -7,3 +7,4 @@ firmware/sdkconfig.old
 hapanel/app/firmware/
 docs/firmware/
 .DS_Store
+docs/film/
