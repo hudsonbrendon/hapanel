@@ -1,12 +1,12 @@
-# Telinha
+# HAPanel
 
 *[Em português mais abaixo](#em-português)*
 
 ## Starting
 
-1. Start the app and turn on **Show in sidebar**. Open Telinha: the picture on the left is live, click it as if it were the panel.
-2. Open the [install page](https://hudsonbrendon.github.io/telinha/) in Chrome or Edge on a computer, plug the board in with a USB-C data cable, press **Install on the board** and give it your Wi-Fi.
-3. The board shows six digits. If Telinha shows the same ones, press **Yes, add it**.
+1. Start the app and turn on **Show in sidebar**. Open HAPanel: the picture on the left is live, click it as if it were the panel.
+2. Open the [install page](https://hudsonbrendon.github.io/hapanel/) in Chrome or Edge on a computer, plug the board in with a USB-C data cable, press **Install on the board** and give it your Wi-Fi.
+3. The board shows six digits. If HAPanel shows the same ones, press **Yes, add it**.
 
 The first panel starts with the screens you set up under *Try it*.
 
@@ -31,7 +31,7 @@ On the panel, a tap turns things on and off. The small sliders icon opens bright
 
 ## Dashboards
 
-The first time, press **Allow dashboards**: the panel signs in as you, with a key that you can cancel in your profile, under *Security*, where it is called *Telinha*. It sees what you see. For a dashboard made for the panel, create one in Home Assistant with a single column. If things look too big or too small, use *Size of things*.
+The first time, press **Allow dashboards**: the panel signs in as you, with a key that you can cancel in your profile, under *Security*, where it is called *HAPanel*. It sees what you see. For a dashboard made for the panel, create one in Home Assistant with a single column. If things look too big or too small, use *Size of things*.
 
 ## When something does not work
 
@@ -46,13 +46,13 @@ The first time, press **Allow dashboards**: the panel signs in as you, with a ke
 
 ## Em português
 
-1. Inicie o app e ligue **Mostrar na barra lateral**. Abra o Telinha: a imagem da esquerda é ao vivo, clique nela como se fosse a tela.
-2. Abra a [página de instalação](https://hudsonbrendon.github.io/telinha/) no Chrome ou no Edge, num computador, ligue a placa com um cabo USB-C de dados, aperte **Instalar na placa** e informe o seu Wi-Fi.
-3. A placa mostra seis números. Se o Telinha mostrar os mesmos, aperte **Sim, adicionar**.
+1. Inicie o app e ligue **Mostrar na barra lateral**. Abra o HAPanel: a imagem da esquerda é ao vivo, clique nela como se fosse a tela.
+2. Abra a [página de instalação](https://hudsonbrendon.github.io/hapanel/) no Chrome ou no Edge, num computador, ligue a placa com um cabo USB-C de dados, aperte **Instalar na placa** e informe o seu Wi-Fi.
+3. A placa mostra seis números. Se o HAPanel mostrar os mesmos, aperte **Sim, adicionar**.
 
 **Telas.** Cada tela vira um botão embaixo. *Automática* mostra tudo daquele tipo que o Home Assistant tem; *Só o que eu escolher* deixa você escolher. Falta alguma coisa ou está no cômodo errado? Isso se resolve no Home Assistant: coloque o aparelho numa **área** e ele muda de lugar; oculte a entidade e ela some daqui.
 
-**Dashboards.** Na primeira vez, aperte **Permitir dashboards**: a tela entra como você, com uma chave que pode ser cancelada no seu perfil, em *Segurança*, com o nome *Telinha*.
+**Dashboards.** Na primeira vez, aperte **Permitir dashboards**: a tela entra como você, com uma chave que pode ser cancelada no seu perfil, em *Segurança*, com o nome *HAPanel*.
 
 **Quando algo não funciona**
 

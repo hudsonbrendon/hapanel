@@ -10,11 +10,11 @@ OUT = Path(__file__).parent / "main/screens"
 BG, BLUE, WHITE, DIM = "#0d1217", "#18bcf2", "#f3f6f9", "#9aabba"
 K = 2       # drawn at twice the size and scaled down
 TEXT = {
-    "en": {"wifi": ("Connecting to Wi-Fi", "just a moment"), "search": ("Looking for Home Assistant", "Is the Telinha app running there?"),
-           "pair": ("Open Telinha in Home Assistant", "and check that it shows this code"),
+    "en": {"wifi": ("Connecting to Wi-Fi", "just a moment"), "search": ("Looking for Home Assistant", "Is the HAPanel app running there?"),
+           "pair": ("Open HAPanel in Home Assistant", "and check that it shows this code"),
            "removed": ("This panel was removed", "To add it again, hold a finger\non the screen for five seconds"), "update": ("Updating", "Keep it plugged in")},
-    "pt": {"wifi": ("Conectando ao Wi-Fi", "só um instante"), "search": ("Procurando o Home Assistant", "O app Telinha está ligado nele?"),
-           "pair": ("Abra o Telinha no Home Assistant", "e confira se aparece este código"),
+    "pt": {"wifi": ("Conectando ao Wi-Fi", "só um instante"), "search": ("Procurando o Home Assistant", "O app HAPanel está ligado nele?"),
+           "pair": ("Abra o HAPanel no Home Assistant", "e confira se aparece este código"),
            "removed": ("Esta tela foi removida", "Pra adicionar de novo, segure o dedo\nna tela por cinco segundos"), "update": ("Atualizando", "Não tire da tomada")},
 }
 
@@ -60,7 +60,7 @@ im, d = base()
 paste(im, mark, 96, 52)
 write(d, 176, "Welcome", 34, 700, WHITE)
 write(d, 230, "On a computer, open Chrome or Edge at", 19, 500, DIM)
-write(d, 262, "hudsonbrendon.github.io/telinha", 24, 650, BLUE)
+write(d, 262, "hudsonbrendon.github.io/hapanel", 24, 650, BLUE)
 write(d, 300, "and connect this panel to your Wi-Fi", 19, 500, DIM)
 write(d, 378, "Num computador, abra este endereço no Chrome\nou no Edge e conecte a tela ao seu Wi-Fi", 17, 500, DIM)
 save(im, "setup")

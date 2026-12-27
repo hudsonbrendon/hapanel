@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/icon.png" width="96" alt=""></p>
-<h1 align="center">Telinha</h1>
+<h1 align="center">HAPanel</h1>
 <p align="center">Transforma uma tela barata de 4 polegadas com ESP32 num painel do Home Assistant.<br>Sem YAML e sem programar: instale o app, grave a placa pelo navegador, escolha as telas com o mouse.</p>
-<p align="center"><b><a href="https://hudsonbrendon.github.io/telinha/">Página de instalação</a></b> · <a href="README.md">English</a></p>
+<p align="center"><b><a href="https://hudsonbrendon.github.io/hapanel/">Página de instalação</a></b> · <a href="README.md">English</a></p>
 
 | | | |
 | --- | --- | --- |
@@ -32,10 +32,10 @@
 
 ## Instalar
 
-1. **O app.** [![Adicionar o repositório ao Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Ftelinha) Depois instale o **Telinha**, inicie e ligue *Mostrar na barra lateral*.
-2. **A placa.** Abra a [página de instalação](https://hudsonbrendon.github.io/telinha/) no Chrome ou no Edge, ligue a placa, aperte *Instalar na placa* e informe o seu Wi-Fi.
-3. **O código.** A placa acha o Home Assistant e mostra seis números. Abra o Telinha na barra lateral e aperte *Sim, adicionar* se forem os mesmos.
+1. **O app.** [![Adicionar o repositório ao Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel) Depois instale o **HAPanel**, inicie e ligue *Mostrar na barra lateral*.
+2. **A placa.** Abra a [página de instalação](https://hudsonbrendon.github.io/hapanel/) no Chrome ou no Edge, ligue a placa, aperte *Instalar na placa* e informe o seu Wi-Fi.
+3. **O código.** A placa acha o Home Assistant e mostra seis números. Abra o HAPanel na barra lateral e aperte *Sim, adicionar* se forem os mesmos.
 
-A [documentação do app](telinha/DOCS.md#em-português) explica as telas, os dashboards e o que fazer quando algo não funciona. Pra usar com Home Assistant Container, segurança, funcionamento e créditos, veja o [README em inglês](README.md).
+A [documentação do app](hapanel/DOCS.md#em-português) explica as telas, os dashboards e o que fazer quando algo não funciona. Pra usar com Home Assistant Container, segurança, funcionamento e créditos, veja o [README em inglês](README.md).
 
 O logo do Home Assistant que a placa mostra é da [Open Home Foundation](https://github.com/home-assistant/assets), usado sob [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition.

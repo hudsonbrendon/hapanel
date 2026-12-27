@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  *
- * Changed for Telinha: three frame buffers, two-finger touch, backlight.
+ * Changed for HAPanel: three frame buffers, two-finger touch, backlight.
  */
 /* Guition ESP32-S3-4848S040: ST7701S 480x480 over RGB, GT911 touch, backlight. Pins, timings and start-up
  * sequence are the ones in Arduino_GFX (st7701_type9) and ESPHome (mipi_rgb GUITION-4848S040). */

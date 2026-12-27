@@ -1,9 +1,9 @@
-name: Telinha
+name: HAPanel
 version: "1.0.0"
-slug: telinha
+slug: hapanel
 description: Turns a cheap ESP32 touch screen into a panel for your home
-url: https://github.com/hudsonbrendon/telinha
-image: ghcr.io/hudsonbrendon/telinha
+url: https://github.com/hudsonbrendon/hapanel
+image: ghcr.io/hudsonbrendon/hapanel
 arch:
   - aarch64
   - amd64

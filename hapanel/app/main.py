@@ -1,4 +1,4 @@
-"""Telinha: draws touch panels for ESP32 boards from Home Assistant.
+"""HAPanel: draws touch panels for ESP32 boards from Home Assistant.
 
 Two web servers: one on 127.0.0.1 that only the headless browser uses (the panel page, and Home Assistant itself behind the same
 address so dashboards can live inside the page), and the settings page, which Supervisor's ingress opens for the user.
@@ -22,7 +22,7 @@ import store
 
 HERE = Path(__file__).parent
 INGRESS = "172.30.32.2"
-log = logging.getLogger("telinha")
+log = logging.getLogger("hapanel")
 HOP = {"connection", "keep-alive", "transfer-encoding", "upgrade", "content-encoding", "content-length", "x-frame-options", "content-security-policy"}
 
 
@@ -50,14 +50,14 @@ class App:
     async def start(self):
         self.http = aiohttp.ClientSession(auto_decompress=False)
         self.ha = ha.HomeAssistant(self.http)
-        self.store = store.Store(Path(os.environ.get("DATA", "/data")) / "telinha.json")
+        self.store = store.Store(Path(os.environ.get("DATA", "/data")) / "hapanel.json")
         self.browser = cdp.Browser(self.http)
         self.secret, self.pages, self.info = store.secret(), {}, {}
         self.boards = boards.Boards(self.store, self.open_tab, os.environ.get("FIRMWARE", HERE / "firmware"), lambda: self.info.get("language", "en"))
         self.runners = []
         inner = web.Application()
-        inner.router.add_get("/__telinha/{secret}/ws/{device}", self.page_ws)
-        inner.router.add_get("/__telinha/{secret}/{file:.*}", self.page_file)
+        inner.router.add_get("/__hapanel/{secret}/ws/{device}", self.page_ws)
+        inner.router.add_get("/__hapanel/{secret}/{file:.*}", self.page_file)
         inner.router.add_route("*", "/{path:.*}", self.proxy)
         self.inner_port = await self.listen(inner, "127.0.0.1", 0)
         ui = web.Application(middlewares=[self.guard], client_max_size=2 ** 20)
@@ -101,7 +101,7 @@ class App:
         real = real or device
         t = await self.browser.tab(480, 480, self.info["timezone"])
         self.pages[device] = {"tab": t, "device": real, "ws": None}
-        await t.open(f"http://127.0.0.1:{self.inner_port}/__telinha/{self.secret}/index.html#{device}")
+        await t.open(f"http://127.0.0.1:{self.inner_port}/__hapanel/{self.secret}/index.html#{device}")
         return t
 
     def known(self, r):
@@ -119,11 +119,11 @@ class App:
 
     def page_config(self, device):
         d = self.store.device(device)
-        return {"type": "telinha", "screens": d["screens"], "display": d["display"], "language": self.info["language"], "home": self.info["name"],
+        return {"type": "hapanel", "screens": d["screens"], "display": d["display"], "language": self.info["language"], "home": self.info["name"],
                 "dashboard_token": self.store.d["dashboard_token"]}
 
     async def page_ws(self, r):
-        """The panel page's line to Home Assistant, already signed in; its own messages start with telinha."""
+        """The panel page's line to Home Assistant, already signed in; its own messages start with hapanel."""
         self.known(r)
         page = self.pages.get(r.match_info["device"])
         if not page:
@@ -143,12 +143,12 @@ class App:
             async for m in ws:
                 if m.type != WSMsgType.TEXT:
                     continue
-                if m.data.startswith('{"telinha"'):
+                if m.data.startswith('{"hapanel"'):
                     d = json.loads(m.data)
-                    if d["telinha"] == "light":
+                    if d["hapanel"] == "light":
                         page["tab"].set_light(d["value"])
-                    elif d["telinha"] == "house":
-                        await ws.send_json({"type": "telinha_house", **ha.house(*await self.ha.ask(*ha.HOUSE))})
+                    elif d["hapanel"] == "house":
+                        await ws.send_json({"type": "hapanel_house", **ha.house(*await self.ha.ask(*ha.HOUSE))})
                 else:
                     await up.send_str(m.data)
         finally:
@@ -189,9 +189,9 @@ class App:
             if r.remote != INGRESS:         # only through Home Assistant, which has already checked who it is
                 raise web.HTTPForbidden()
         else:
-            want = "Basic " + base64.b64encode(f"telinha:{os.environ['UI_PASSWORD']}".encode()).decode()
+            want = "Basic " + base64.b64encode(f"hapanel:{os.environ['UI_PASSWORD']}".encode()).decode()
             if not hmac.compare_digest(r.headers.get("Authorization", "").encode(), want.encode()):
-                raise web.HTTPUnauthorized(headers={"WWW-Authenticate": 'Basic realm="Telinha"'})
+                raise web.HTTPUnauthorized(headers={"WWW-Authenticate": 'Basic realm="HAPanel"'})
             if r.method != "GET" or "Upgrade" in r.headers:
                 o = r.headers.get("Origin", "")
                 if o.split("//")[-1] != r.host:         # another site using the browser's saved password
@@ -305,7 +305,7 @@ class App:
 async def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     if "SUPERVISOR_TOKEN" not in os.environ and not all(os.environ.get(k) for k in ("HA_URL", "HA_TOKEN", "UI_PASSWORD")):
-        raise SystemExit("Set HA_URL, HA_TOKEN and UI_PASSWORD (or install Telinha as a Home Assistant app).")
+        raise SystemExit("Set HA_URL, HA_TOKEN and UI_PASSWORD (or install HAPanel as a Home Assistant app).")
     app, end = App(), asyncio.Event()
     for s in (signal.SIGTERM, signal.SIGINT):
         asyncio.get_running_loop().add_signal_handler(s, end.set)

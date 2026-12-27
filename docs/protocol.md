@@ -2,9 +2,9 @@
 
 Everything is on port **47800**. The board starts every conversation. Numbers are little-endian unless noted.
 
-**Finding the app.** The board broadcasts the UDP packet `TLN?`; the app answers `TLN!`. That answer proves nothing: trust comes from the key.
+**Finding the app.** The board broadcasts the UDP packet `HPN?`; the app answers `HPN!`. That answer proves nothing: trust comes from the key.
 
-**Opening.** The board connects over TCP. The app sends `TLN1` and 16 random bytes (`ns`). The board answers with 104 bytes:
+**Opening.** The board connects over TCP. The app sends `HPN1` and 16 random bytes (`ns`). The board answers with 104 bytes:
 
 | Bytes | What |
 | --- | --- |

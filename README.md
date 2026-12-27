@@ -1,18 +1,16 @@
 <p align="center"><img src="docs/icon.png" width="96" alt=""></p>
-<h1 align="center">Telinha</h1>
+<h1 align="center">HAPanel</h1>
 <p align="center">Turns a cheap 4-inch ESP32 touch screen into a panel for Home Assistant.<br>No YAML, no code: install the app, flash the board from the browser, choose the screens with the mouse.</p>
 <p align="center">
-<a href="https://github.com/hudsonbrendon/telinha/actions/workflows/build.yaml"><img src="https://github.com/hudsonbrendon/telinha/actions/workflows/build.yaml/badge.svg" alt="Build"></a>
+<a href="https://github.com/hudsonbrendon/hapanel/actions/workflows/build.yaml"><img src="https://github.com/hudsonbrendon/hapanel/actions/workflows/build.yaml/badge.svg" alt="Build"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0"></a>
 </p>
-<p align="center"><b><a href="https://hudsonbrendon.github.io/telinha/">Install page</a></b> · <a href="README.pt-BR.md">Português</a></p>
+<p align="center"><b><a href="https://hudsonbrendon.github.io/hapanel/">Install page</a></b> · <a href="README.pt-BR.md">Português</a></p>
 
 | | | |
 | --- | --- | --- |
 | ![Rooms](docs/images/home.jpg) | ![One room](docs/images/room.jpg) | ![Light control](docs/images/light.jpg) |
 | ![Climate](docs/images/climate.jpg) | ![Energy](docs/images/energy.jpg) | ![Your own dashboard](docs/images/dashboard.jpg) |
-
-*Telinha* is Portuguese for "little screen".
 
 ![The settings page, inside Home Assistant](docs/images/settings.jpg)
 
@@ -38,28 +36,28 @@
 
 ## Installing
 
-1. **The app.** [![Add the repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Ftelinha) Then install **Telinha**, start it and turn on *Show in sidebar*.
-2. **The board.** Open the [install page](https://hudsonbrendon.github.io/telinha/) in Chrome or Edge, plug the board in, press *Install on the board* and give it your Wi-Fi.
-3. **The code.** The board finds Home Assistant and shows six digits. Open Telinha in the sidebar and press *Yes, add it* if they match.
+1. **The app.** [![Add the repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel) Then install **HAPanel**, start it and turn on *Show in sidebar*.
+2. **The board.** Open the [install page](https://hudsonbrendon.github.io/hapanel/) in Chrome or Edge, plug the board in, press *Install on the board* and give it your Wi-Fi.
+3. **The code.** The board finds Home Assistant and shows six digits. Open HAPanel in the sidebar and press *Yes, add it* if they match.
 
-The [app's documentation](telinha/DOCS.md) explains the screens, dashboards and what to do when something does not work.
+The [app's documentation](hapanel/DOCS.md) explains the screens, dashboards and what to do when something does not work.
 
 ### Without the app store (Home Assistant Container)
 
 ```yaml
 services:
-  telinha:
-    image: ghcr.io/hudsonbrendon/telinha:latest
+  hapanel:
+    image: ghcr.io/hudsonbrendon/hapanel:latest
     network_mode: host          # the board finds it with a broadcast
     init: true
     restart: unless-stopped
     environment:
       HA_URL: http://127.0.0.1:8123
       HA_TOKEN: a long-lived access token   # profile → Security
-      UI_PASSWORD: choose one               # the user is "telinha"
+      UI_PASSWORD: choose one               # the user is "hapanel"
       UI_PORT: "8099"
     volumes:
-      - ./telinha:/data
+      - ./hapanel:/data
 ```
 
 The settings are at `http://your-server:8099`.
@@ -68,7 +66,7 @@ The settings are at `http://your-server:8099`.
 
 The board does not draw: an ESP32 is too small for that. The app runs a browser with no window, sends the board only the pictures that change, and brings the touches back. That is why any dashboard works, and why a screen this cheap moves at around 20 pictures per second. The [protocol](docs/protocol.md) is short enough to read.
 
-Other ways to use this same board: [ESPHome](https://esphome.io) with LVGL, if you want to write your own screens and have them run without a server, and [Remote WebView](https://github.com/strange-v/RemoteWebViewServer), which streams a page to several boards through ESPHome. Telinha exists for people who want to choose with the mouse.
+Other ways to use this same board: [ESPHome](https://esphome.io) with LVGL, if you want to write your own screens and have them run without a server, and [Remote WebView](https://github.com/strange-v/RemoteWebViewServer), which streams a page to several boards through ESPHome. HAPanel exists for people who want to choose with the mouse.
 
 ## Security
 
@@ -83,7 +81,7 @@ Other ways to use this same board: [ESPHome](https://esphome.io) with LVGL, if y
 ```sh
 cd firmware && idf.py build flash        # ESP-IDF 6.0
 python3 tests/test_boards.py             # needs aiohttp and cryptography
-docker build telinha
+docker build hapanel
 ```
 
 `firmware/screens.py` draws the screens the board shows by itself.

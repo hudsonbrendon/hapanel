@@ -15,7 +15,7 @@ ENTRYPOINT []
 CMD ["python3", "/app/main.py"]
 
 LABEL \
-    org.opencontainers.image.title="Telinha" \
+    org.opencontainers.image.title="HAPanel" \
     org.opencontainers.image.description="Turns a cheap ESP32 touch screen into a panel for your home" \
-    org.opencontainers.image.source="https://github.com/hudsonbrendon/telinha" \
+    org.opencontainers.image.source="https://github.com/hudsonbrendon/hapanel" \
     org.opencontainers.image.licenses="Apache-2.0"

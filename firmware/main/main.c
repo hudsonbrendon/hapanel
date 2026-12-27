@@ -1,4 +1,4 @@
-/* Telinha: the server (the Home Assistant app) draws; the board shows the pictures it gets and sends the touches back.
+/* HAPanel: the server (the Home Assistant app) draws; the board shows the pictures it gets and sends the touches back.
  * It finds the server by itself and only trusts the one it was paired with. The protocol is in docs/protocol.md. */
 #include <stdio.h>
 #include <string.h>
@@ -28,7 +28,7 @@
 #include "display.h"
 #include "improv.h"
 
-static const char *TAG = "telinha";
+static const char *TAG = "hapanel";
 #define PORT 47800
 #define MODEL 1                 /* Guition ESP32-S3-4848S040 */
 #define MAX_JPEG (220 * 1024)
@@ -84,7 +84,7 @@ static psa_key_id_t s_key;
 static bool load(const char *name, void *out, size_t size)
 {
     nvs_handle_t h;
-    if (nvs_open("telinha", NVS_READONLY, &h) != ESP_OK) return false;
+    if (nvs_open("hapanel", NVS_READONLY, &h) != ESP_OK) return false;
     size_t n = size;
     const esp_err_t e = nvs_get_blob(h, name, out, &n);
     nvs_close(h);
@@ -94,7 +94,7 @@ static bool load(const char *name, void *out, size_t size)
 static void save(const char *name, const void *v, size_t n)
 {
     nvs_handle_t h;
-    if (nvs_open("telinha", NVS_READWRITE, &h) != ESP_OK) return;
+    if (nvs_open("hapanel", NVS_READWRITE, &h) != ESP_OK) return;
     if ((n ? nvs_set_blob(h, name, v, n) : nvs_erase_key(h, name)) == ESP_OK) nvs_commit(h);
     nvs_close(h);
 }
@@ -145,7 +145,7 @@ static void start_wifi(void)
 {
     ESP_ERROR_CHECK(esp_netif_init());
     ESP_ERROR_CHECK(esp_event_loop_create_default());
-    esp_netif_set_hostname(esp_netif_create_default_wifi_sta(), "telinha");
+    esp_netif_set_hostname(esp_netif_create_default_wifi_sta(), "hapanel");
     const wifi_init_config_t init = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&init));
     ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, on_event, NULL));
@@ -260,14 +260,14 @@ static bool find(struct sockaddr_in *who, uint32_t avoid)
     setsockopt(u, SOL_SOCKET, SO_BROADCAST, &yes, sizeof(yes));
     setsockopt(u, SOL_SOCKET, SO_RCVTIMEO, &t, sizeof(t));
     struct sockaddr_in all = {.sin_family = AF_INET, .sin_port = htons(PORT), .sin_addr.s_addr = INADDR_BROADCAST}, from;
-    sendto(u, "TLN?", 4, 0, (struct sockaddr *)&all, sizeof(all));
+    sendto(u, "HPN?", 4, 0, (struct sockaddr *)&all, sizeof(all));
     bool found = false;
     for (int i = 0; i < 8; i++) {
         char r[8];
         socklen_t n = sizeof(from);
         const int l = recvfrom(u, r, sizeof(r), 0, (struct sockaddr *)&from, &n);
         if (l < 0) break;
-        if (l != 4 || memcmp(r, "TLN!", 4)) continue;
+        if (l != 4 || memcmp(r, "HPN!", 4)) continue;
         *who = from;
         found = true;
         if (from.sin_addr.s_addr != avoid) break;
@@ -471,7 +471,7 @@ static void network(void *arg)
         setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, &t, sizeof(t));
         setsockopt(s, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(yes));
         uint8_t hi[20];
-        if (connect(s, (struct sockaddr *)&who, sizeof(who)) == 0 && take(s, hi, sizeof(hi)) && !memcmp(hi, "TLN1", 4)) {
+        if (connect(s, (struct sockaddr *)&who, sizeof(who)) == 0 && take(s, hi, sizeof(hi)) && !memcmp(hi, "HPN1", 4)) {
             const uint32_t before = s_frames;
             if (!s_key) {
                 pair(s, hi + 4);

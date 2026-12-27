@@ -12,7 +12,7 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
-log = logging.getLogger("telinha.boards")
+log = logging.getLogger("hapanel.boards")
 PORT = 47800
 HELLO = 104
 IN_FLIGHT = 2       # pictures on their way before waiting for the board
@@ -56,8 +56,8 @@ class Beacon(asyncio.DatagramProtocol):
         self.t = t
 
     def datagram_received(self, d, addr):
-        if d == b"TLN?":
-            self.t.sendto(b"TLN!", addr)
+        if d == b"HPN?":
+            self.t.sendto(b"HPN!", addr)
 
 
 class Boards:
@@ -74,7 +74,7 @@ class Boards:
         try:
             w.get_extra_info("socket").setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             ns = secrets.token_bytes(16)
-            w.write(b"TLN1" + ns)
+            w.write(b"HPN1" + ns)
             hello = await asyncio.wait_for(r.readexactly(HELLO), 8)
             kind, i, model, sha, version, nb, proof = struct.unpack("<c6sB32s16s16s32s", hello)
             i, version = i.hex(), version.rstrip(b"\0").decode("ascii", "replace")

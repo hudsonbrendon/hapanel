@@ -1,4 +1,4 @@
-Telinha
+HAPanel
 Copyright 2026 Hudson Brendon
 
 firmware/main/display.c and display.h derive from work by Meta Platforms, Inc. and affiliates,
@@ -8,7 +8,7 @@ The Home Assistant logo (inside firmware/main/screens/*.jpg) is by the Open Home
 https://github.com/home-assistant/assets, under CC BY-NC-SA 4.0. These files keep that licence:
 https://creativecommons.org/licenses/by-nc-sa/4.0/ (changes: letters recoloured, resized, placed on a background)
 
-telinha/app/icons contains Material Design Icons by Pictogrammers, under the Apache License 2.0:
+hapanel/app/icons contains Material Design Icons by Pictogrammers, under the Apache License 2.0:
 https://pictogrammers.com/docs/general/license/
 
 The text in the board's screens is set in Inter, under the SIL Open Font License 1.1.

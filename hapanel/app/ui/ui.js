@@ -1,6 +1,6 @@
 // The settings page. Everything saves by itself and shows up on the panel at once.
 const $ = (s, r = document) => r.querySelector(s), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const INSTALLER = 'https://hudsonbrendon.github.io/telinha/';
+const INSTALLER = 'https://hudsonbrendon.github.io/hapanel/';
 let PT = navigator.language.startsWith('pt'); const t = (en, pt) => (PT ? pt : en);
 const mdi = (n) => `<i class="mdi mdi-${esc(String(n).replace(/^mdi:/, ''))}"></i>`;
 const api = async (method, path, body) => { const r = await fetch(`api/${path}`, { method, headers: { 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }); if (!r.ok) throw new Error(await r.text()); return r.json(); };
@@ -117,7 +117,7 @@ document.addEventListener('click', async (ev) => {
     case 'pick': return pickEntities(s);
     case 'eup': swap(s.entities, i, i - 1); save(); break;
     case 'erm': s.entities.splice(i, 1); save(); break;
-    case 'allow': return token(() => parentHass().callWS({ type: 'auth/long_lived_access_token', client_name: `Telinha ${new Date().toISOString().slice(0, 16)}`, lifespan: 3650 }));
+    case 'allow': return token(() => parentHass().callWS({ type: 'auth/long_lived_access_token', client_name: `HAPanel ${new Date().toISOString().slice(0, 16)}`, lifespan: 3650 }));
     case 'paste': return token(async () => $('#token').value);
     case 'forget': if (!confirm(t('Remove this panel and its screens?', 'Remover esta tela e a configuração dela?'))) return; await api('DELETE', `device/${now}`); st = await api('GET', 'state'); now = null; first(); break;
     default: return;

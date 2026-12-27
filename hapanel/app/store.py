@@ -56,7 +56,7 @@ class Store:
 
     def add(self, i, key):
         old = self.d["devices"].get(i)
-        base = old or {"name": f"Telinha {i[-4:].upper()}", "screens": self.d["preview"]["screens"], "display": self.d["preview"]["display"]}
+        base = old or {"name": f"HAPanel {i[-4:].upper()}", "screens": self.d["preview"]["screens"], "display": self.d["preview"]["display"]}
         self.d["devices"][i] = {**base, "key": key.hex()}
         self.save()
 

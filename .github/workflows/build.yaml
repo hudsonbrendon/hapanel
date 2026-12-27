@@ -22,11 +22,11 @@ jobs:
       - run: pip install aiohttp cryptography
       - run: python tests/test_boards.py
       - run: |
-          node --check --input-type=module < telinha/app/panel/panel.js
-          node --check --input-type=module < telinha/app/ui/ui.js
+          node --check --input-type=module < hapanel/app/panel/panel.js
+          node --check --input-type=module < hapanel/app/ui/ui.js
       - name: Same version everywhere
         run: |
-          test "$(sed -n 's/^version: "\(.*\)"/\1/p' telinha/config.yaml)" = "$(cat firmware/version.txt)"
+          test "$(sed -n 's/^version: "\(.*\)"/\1/p' hapanel/config.yaml)" = "$(cat firmware/version.txt)"
 
   lint:
     name: App lint
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: frenck/action-addon-linter@v2.21
         with:
-          path: ./telinha
+          path: ./hapanel
 
   firmware:
     name: Firmware
@@ -51,9 +51,9 @@ jobs:
           cd firmware && idf.py build
           mkdir -p ../out && cd build
           cp bootloader/bootloader.bin partition_table/partition-table.bin ota_data_initial.bin ../../out/
-          cp telinha.bin ../../out/guition-4848s040.bin
+          cp hapanel.bin ../../out/guition-4848s040.bin
           cat > ../../out/manifest.json <<END
-          {"name": "Telinha", "version": "$(cat ../version.txt)", "new_install_prompt_erase": false, "new_install_improv_wait_time": 15,
+          {"name": "HAPanel", "version": "$(cat ../version.txt)", "new_install_prompt_erase": false, "new_install_improv_wait_time": 15,
            "builds": [{"chipFamily": "ESP32-S3", "parts": [
              {"path": "bootloader.bin", "offset": 0}, {"path": "partition-table.bin", "offset": 32768},
              {"path": "ota_data_initial.bin", "offset": 61440}, {"path": "guition-4848s040.bin", "offset": 131072}]}]}
@@ -81,7 +81,7 @@ jobs:
         with:
           name: firmware
           path: fw
-      - run: mkdir -p telinha/app/firmware && cp fw/guition-4848s040.bin telinha/app/firmware/
+      - run: mkdir -p hapanel/app/firmware && cp fw/guition-4848s040.bin hapanel/app/firmware/
       - name: Build and publish
         env:
           PUBLISH: ${{ github.event_name != 'pull_request' }}
@@ -90,7 +90,7 @@ jobs:
           version=$(cat firmware/version.txt)
           image=ghcr.io/${{ github.repository }}
           docker build --platform ${{ matrix.platform }} -t "$image:$version-${{ matrix.arch }}" \
-            --label io.hass.type=app --label io.hass.version="$version" --label io.hass.arch=${{ matrix.arch }} telinha
+            --label io.hass.type=app --label io.hass.version="$version" --label io.hass.arch=${{ matrix.arch }} hapanel
           if [ "$PUBLISH" = true ]; then
             echo "$TOKEN" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
             docker push "$image:$version-${{ matrix.arch }}"

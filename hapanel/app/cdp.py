@@ -10,7 +10,7 @@ import tempfile
 
 import aiohttp
 
-log = logging.getLogger("telinha.browser")
+log = logging.getLogger("hapanel.browser")
 CANDIDATES = ("chromium", "chromium-browser", "google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 
@@ -22,7 +22,7 @@ class Browser:
 
     async def start(self):
         exe = os.environ.get("CHROMIUM") or next(p for p in map(shutil.which, CANDIDATES) if p)
-        self.dir = tempfile.mkdtemp(prefix="telinha-")
+        self.dir = tempfile.mkdtemp(prefix="hapanel-")
         args = [exe, "--headless=new", "--remote-debugging-port=0", f"--user-data-dir={self.dir}", "--no-first-run", "--no-default-browser-check",
                 "--disable-dev-shm-usage", "--disable-extensions", "--disable-background-networking", "--disable-component-update", "--mute-audio",
                 "--disable-features=Translate,MediaRouter,OptimizationHints", "--disable-background-timer-throttling",

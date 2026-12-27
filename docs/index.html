@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telinha: a touch panel for Home Assistant</title>
+<title>HAPanel: a touch panel for Home Assistant</title>
 <meta name="description" content="Turns a cheap 4-inch ESP32 touch screen into a panel for your Home Assistant. Install it from the browser.">
 <link rel="icon" href="icon.png">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
@@ -31,7 +31,7 @@ footer{max-width:980px;margin:48px auto 0;color:#7f909f;font-size:14px}
 html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
 @media(max-width:800px){.top{grid-template-columns:1fr;gap:32px;margin:32px auto 44px}h1{font-size:34px}li{padding:70px 20px 22px}}
 </style>
-<header><img src="icon.png" alt=""><span>Telinha</span><button id="lang"></button></header>
+<header><img src="icon.png" alt=""><span>HAPanel</span><button id="lang"></button></header>
 <main>
   <section class="top">
     <div>
@@ -46,7 +46,7 @@ html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
       <h2><span data-l="en">Install the app in Home Assistant</span><span data-l="pt">Instale o app no Home Assistant</span></h2>
       <p data-l="en">It draws the screens and has the settings page. You can try everything there before buying the board. Needs Home Assistant OS on a 64-bit machine.</p>
       <p data-l="pt">É ele que desenha as telas e tem a página de configuração. Dá pra experimentar tudo lá antes de comprar a placa. Precisa do Home Assistant OS numa máquina de 64 bits.</p>
-      <a class="btn" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Ftelinha"><span data-l="en">Add to my Home Assistant</span><span data-l="pt">Adicionar ao meu Home Assistant</span></a>
+      <a class="btn" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel"><span data-l="en">Add to my Home Assistant</span><span data-l="pt">Adicionar ao meu Home Assistant</span></a>
     </li>
     <li>
       <h2><span data-l="en">Get the board</span><span data-l="pt">Compre a placa</span></h2>
@@ -65,12 +65,12 @@ html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
     </li>
     <li>
       <h2><span data-l="en">Check the code</span><span data-l="pt">Confira o código</span></h2>
-      <p data-l="en">The board finds your Home Assistant by itself and shows six digits. Open Telinha in the sidebar: if the same digits are there, press “Yes, add it”. From now on it only needs power, and it updates itself.</p>
-      <p data-l="pt">A placa acha o seu Home Assistant sozinha e mostra seis números. Abra o Telinha na barra lateral: se os mesmos números estiverem lá, aperte “Sim, adicionar”. Daí em diante ela só precisa de energia, e se atualiza sozinha.</p>
+      <p data-l="en">The board finds your Home Assistant by itself and shows six digits. Open HAPanel in the sidebar: if the same digits are there, press “Yes, add it”. From now on it only needs power, and it updates itself.</p>
+      <p data-l="pt">A placa acha o seu Home Assistant sozinha e mostra seis números. Abra o HAPanel na barra lateral: se os mesmos números estiverem lá, aperte “Sim, adicionar”. Daí em diante ela só precisa de energia, e se atualiza sozinha.</p>
     </li>
   </ol>
 </main>
-<footer><span data-l="en">Open source: <a href="https://github.com/hudsonbrendon/telinha">code and help on GitHub</a>. An independent project, not made or endorsed by Home Assistant, the Open Home Foundation or Guition.</span><span data-l="pt">Código aberto: <a href="https://github.com/hudsonbrendon/telinha">código e ajuda no GitHub</a>. Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition.</span></footer>
+<footer><span data-l="en">Open source: <a href="https://github.com/hudsonbrendon/hapanel">code and help on GitHub</a>. An independent project, not made or endorsed by Home Assistant, the Open Home Foundation or Guition.</span><span data-l="pt">Código aberto: <a href="https://github.com/hudsonbrendon/hapanel">código e ajuda no GitHub</a>. Projeto independente, sem vínculo com o Home Assistant, a Open Home Foundation ou a Guition.</span></footer>
 <script>
 const h = document.documentElement, b = document.querySelector('#lang');
 const set = (l) => { h.lang = l; b.textContent = l === 'en' ? 'Português' : 'English'; };

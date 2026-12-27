@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "telinha/app"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "hapanel/app"))
 import boards  # noqa: E402
 import ha  # noqa: E402
 import store  # noqa: E402
@@ -36,7 +36,7 @@ class Board:
     async def start(self):
         self.r, self.w = await asyncio.open_connection("127.0.0.1", PORT)
         hi = await self.r.readexactly(20)
-        assert hi[:4] == b"TLN1"
+        assert hi[:4] == b"HPN1"
         self.ns = hi[4:]
         return self
 

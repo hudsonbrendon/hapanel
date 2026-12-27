@@ -7,13 +7,13 @@ const WORDS = {
   en: { home: 'Home', climate: 'Climate', energy: 'Energy', security: 'Security', scenes: 'Scenes', media: 'Media', entities: 'Devices', dashboard: 'Dashboard', other: 'Other devices', lights: 'lights on', light: 'light on',
     offline: 'No contact with Home Assistant', failed: 'That did not work', dead: 'Not responding', hold: 'Hold to unlock', holdopen: 'Hold to open', holdoff: 'Hold to disarm', lock: 'Lock', open: 'Open', close: 'Close', stop: 'Stop', on: 'Turn on', off: 'Turn off', drag: 'Drag to turn on', alloff: 'Turn all off',
     play: 'Play', pause: 'Pause', next: 'Next', prev: 'Previous', volume: 'Volume', speed: 'Speed', position: 'Position', clean: 'Clean', dock: 'Dock', now: 'Now', today: 'Used today', solar: 'Solar today', hourly: 'Use per hour, last 24 hours', top: 'Using the most now', back: 'Back', room: 'indoor', start: 'Start', run: 'Run', press: 'Press', target: 'Target',
-    nothing: 'Nothing to show yet', nothing_home: 'Create areas in Home Assistant and put your devices in them. They appear here by themselves.', nothing_climate: 'No air conditioner, heater or thermometer found.', nothing_energy: 'Set up the Energy dashboard in Home Assistant, or choose power sensors for this screen.', nothing_security: 'No locks, doors, windows or cameras found.', nothing_scenes: 'Create scenes or scripts in Home Assistant.', nothing_media: 'No speakers or TVs found.', nothing_entities: 'Choose devices for this screen in the Telinha settings.',
-    token: 'Dashboards need your permission', token2: 'Open Telinha in Home Assistant and press "Allow dashboards".' },
+    nothing: 'Nothing to show yet', nothing_home: 'Create areas in Home Assistant and put your devices in them. They appear here by themselves.', nothing_climate: 'No air conditioner, heater or thermometer found.', nothing_energy: 'Set up the Energy dashboard in Home Assistant, or choose power sensors for this screen.', nothing_security: 'No locks, doors, windows or cameras found.', nothing_scenes: 'Create scenes or scripts in Home Assistant.', nothing_media: 'No speakers or TVs found.', nothing_entities: 'Choose devices for this screen in the HAPanel settings.',
+    token: 'Dashboards need your permission', token2: 'Open HAPanel in Home Assistant and press "Allow dashboards".' },
   pt: { home: 'Casa', climate: 'Clima', energy: 'Energia', security: 'Portas', scenes: 'Cenas', media: 'Mídia', entities: 'Aparelhos', dashboard: 'Painel', other: 'Outros aparelhos', lights: 'luzes acesas', light: 'luz acesa',
     offline: 'Sem contato com o Home Assistant', failed: 'Não deu certo', dead: 'Sem resposta', hold: 'Segure pra abrir', holdopen: 'Segure pra abrir', holdoff: 'Segure pra desarmar', lock: 'Trancar', open: 'Abrir', close: 'Fechar', stop: 'Parar', on: 'Ligar', off: 'Desligar', drag: 'Arraste pra acender', alloff: 'Apagar todas',
     play: 'Tocar', pause: 'Pausar', next: 'Próxima', prev: 'Anterior', volume: 'Volume', speed: 'Velocidade', position: 'Posição', clean: 'Limpar', dock: 'Ir pra base', now: 'Agora', today: 'Gasto de hoje', solar: 'Solar de hoje', hourly: 'Consumo por hora, últimas 24 horas', top: 'Quem mais gasta agora', back: 'Voltar', room: 'ambiente', start: 'Iniciar', run: 'Executar', press: 'Apertar', target: 'Temperatura',
-    nothing: 'Nada pra mostrar ainda', nothing_home: 'Crie áreas no Home Assistant e coloque seus aparelhos nelas. Eles aparecem aqui sozinhos.', nothing_climate: 'Nenhum ar-condicionado, aquecedor ou termômetro encontrado.', nothing_energy: 'Configure o painel de Energia do Home Assistant ou escolha medidores de potência pra esta tela.', nothing_security: 'Nenhuma fechadura, porta, janela ou câmera encontrada.', nothing_scenes: 'Crie cenas ou scripts no Home Assistant.', nothing_media: 'Nenhuma TV ou caixa de som encontrada.', nothing_entities: 'Escolha os aparelhos desta tela nas configurações do Telinha.',
-    token: 'Os painéis precisam da sua permissão', token2: 'Abra o Telinha no Home Assistant e aperte "Permitir painéis".' },
+    nothing: 'Nada pra mostrar ainda', nothing_home: 'Crie áreas no Home Assistant e coloque seus aparelhos nelas. Eles aparecem aqui sozinhos.', nothing_climate: 'Nenhum ar-condicionado, aquecedor ou termômetro encontrado.', nothing_energy: 'Configure o painel de Energia do Home Assistant ou escolha medidores de potência pra esta tela.', nothing_security: 'Nenhuma fechadura, porta, janela ou câmera encontrada.', nothing_scenes: 'Crie cenas ou scripts no Home Assistant.', nothing_media: 'Nenhuma TV ou caixa de som encontrada.', nothing_entities: 'Escolha os aparelhos desta tela nas configurações do HAPanel.',
+    token: 'Os painéis precisam da sua permissão', token2: 'Abra o HAPanel no Home Assistant e aperte "Permitir painéis".' },
 };
 const STATES = { pt: { on: 'ligado', off: 'desligado', open: 'aberto', closed: 'fechado', opening: 'abrindo', closing: 'fechando', locked: 'trancada', unlocked: 'destrancada', locking: 'trancando', unlocking: 'destrancando', jammed: 'emperrada', playing: 'tocando', paused: 'pausado', idle: 'parado', standby: 'em espera', buffering: 'carregando', docked: 'na base', cleaning: 'limpando', returning: 'voltando pra base', error: 'com erro', heat: 'aquecendo', cool: 'frio', auto: 'automático', heat_cool: 'automático', dry: 'desumidificar', fan_only: 'só vento', home: 'em casa', not_home: 'fora', disarmed: 'desarmado', armed_home: 'armado em casa', armed_away: 'armado', armed_night: 'armado pra noite', triggered: 'disparado', pending: 'aguardando', arming: 'armando', sunny: 'sol', 'clear-night': 'céu limpo', cloudy: 'nublado', partlycloudy: 'parcialmente nublado', rainy: 'chuva', pouring: 'chuva forte', lightning: 'raios', 'lightning-rainy': 'tempestade', fog: 'neblina', windy: 'vento', snowy: 'neve', mowing: 'cortando' }, en: { not_home: 'away', partlycloudy: 'partly cloudy', 'clear-night': 'clear', heat_cool: 'auto', fan_only: 'fan', armed_away: 'armed', armed_home: 'armed home', armed_night: 'armed night' } };
 const BIN = { en: { door: ['closed', 'open'], motion: ['clear', 'motion'], moisture: ['dry', 'wet'], smoke: ['clear', 'smoke'], other: ['off', 'on'] }, pt: { door: ['fechada', 'aberta'], motion: ['parado', 'movimento'], moisture: ['seco', 'molhado'], smoke: ['normal', 'fumaça'], other: ['desligado', 'ligado'] } };
@@ -38,8 +38,8 @@ function connect() {
   ws.onclose = () => { online = false; for (const p of Object.values(waiting)) p.no?.(new Error('offline')); waiting = {}; sub = 0; changed(); setTimeout(connect, 2000); };
   ws.onmessage = (q) => {
     const m = JSON.parse(q.data), p = waiting[m.id];
-    if (m.type === 'telinha') configure(m);
-    else if (m.type === 'telinha_house') gotHouse(m);
+    if (m.type === 'hapanel') configure(m);
+    else if (m.type === 'hapanel_house') gotHouse(m);
     else if (m.type === 'event') p?.ev?.(m.event);
     else if (m.type === 'result' && p && !p.ev) { delete waiting[m.id]; m.success ? p.ok(m.result) : p.no(new Error(m.error.message)); }
   };
@@ -208,7 +208,7 @@ function configure(c) {
   if (before !== JSON.stringify([c.screens, c.dashboard_token])) $('#frames').innerHTML = '';
   document.body.classList.toggle('single', c.screens.length < 2);
   $('#menu').innerHTML = c.screens.map((s, i) => `<button data-i="${i}">${mdi(s.icon || DEFAULT_ICON[s.type])}<span class="cut">${esc(s.name || w(s.type))}</span></button>`).join('');
-  if (sub && before) subscribe(); else send({ telinha: 'house' });
+  if (sub && before) subscribe(); else send({ hapanel: 'house' });
   show(Math.min(current, c.screens.length - 1)); light(true);
 }
 let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { e.hidden = true; }, 2500); }
@@ -295,7 +295,7 @@ const touched = () => { touchedAt = performance.now(); if (!$('#sleep').hidden) 
 for (const t of ['pointerdown', 'pointermove']) addEventListener(t, touched, true);
 const night = () => { const h = new Date().getHours(), { night_from: a, night_to: b } = C.display; return a <= b ? h >= a && h < b : h >= a || h < b; };
 const sleepFace = () => { $('#sleep').innerHTML = `<div class="time">${clock()}</div><small>${esc(day())}</small>`; };
-function light(force) { const d = C.display, base = night() ? d.night : d.day, v = $('#sleep').hidden ? base : Math.round((base * d.idle_light) / 100); if (v !== shown || force) { shown = v; send({ telinha: 'light', value: v }); } }
+function light(force) { const d = C.display, base = night() ? d.night : d.day, v = $('#sleep').hidden ? base : Math.round((base * d.idle_light) / 100); if (v !== shown || force) { shown = v; send({ hapanel: 'light', value: v }); } }
 setInterval(() => {
   if (!C) return; const s = (performance.now() - touchedAt) / 1000, d = C.display;
   if (d.back && s > d.back && $('#sleep').hidden && (current || room != null || sheet)) show(0);
@@ -303,6 +303,6 @@ setInterval(() => {
   light();
 }, 2000);
 setInterval(() => { changed(); for (const i of document.querySelectorAll('[data-live]')) { const u = picture(i.dataset.live); if (u && i.getAttribute('src') !== u) i.src = u; } }, 10e3);
-setInterval(() => online && send({ telinha: 'house' }), 10 * 60e3);     // new devices and rooms
+setInterval(() => online && send({ hapanel: 'house' }), 10 * 60e3);     // new devices and rooms
 connect();
 Object.assign(window, { S, show, sheetFor });

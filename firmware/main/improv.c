@@ -10,8 +10,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-/* Where the installer sends people when the Wi-Fi is done: the Telinha page in their own Home Assistant. */
-#define NEXT "https://my.home-assistant.io/redirect/supervisor_addon/?addon=6e84aad1_telinha&repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Ftelinha"
+/* Where the installer sends people when the Wi-Fi is done: the HAPanel page in their own Home Assistant. */
+#define NEXT "https://my.home-assistant.io/redirect/supervisor_addon/?addon=b495e200_hapanel&repository_url=https%3A%2F%2Fgithub.com%2Fhudsonbrendon%2Fhapanel"
 
 enum { STATE = 1, ERROR = 2, COMMAND = 3, RESULT = 4 };
 enum { AUTHORIZED = 2, PROVISIONING = 3, PROVISIONED = 4 };
@@ -108,7 +108,7 @@ static void command(const uint8_t *d, int n)
         byte_packet(STATE, wifi_online() ? PROVISIONED : AUTHORIZED);
         if (wifi_online()) done(2);
     } else if (d[0] == 3) {
-        const char *t[] = {"Telinha", esp_app_get_description()->version, "ESP32-S3", "Telinha"};
+        const char *t[] = {"HAPanel", esp_app_get_description()->version, "ESP32-S3", "HAPanel"};
         result(3, t, 4);
     } else if (d[0] == 4) {
         networks();
