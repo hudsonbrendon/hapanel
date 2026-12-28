@@ -174,7 +174,7 @@ GREEN = mat("green", "2FBF71", .32, 0, .7)
 SKY = mat("sky", "7CD6FA", .3, 0, .6)
 SLATE = mat("slate", "16222D", .35, 0, .6)
 RAIL = mat("rail", "33434F", .5)
-CORD = mat("cord", "E9EEF2", .45)
+CORD = mat("cord", {"black": "1E2024", "white": "E9EEF2"}[os.environ.get("CASE", "black")], .45)  # the cable matches the stand
 HOLE = bpy.data.materials.new("hole")
 HOLE.use_nodes = True
 hout = next(n for n in HOLE.node_tree.nodes if n.type == "OUTPUT_MATERIAL")
