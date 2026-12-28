@@ -168,6 +168,7 @@ html .chapter:is([data-chapter='touch'], [data-chapter='night']) { --ink: #eef6f
 .closing { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 90vh; color: #eef6fb; overflow: hidden; background: radial-gradient(ellipse 55% 75% at 27% 50%, #0d4a6e, #082536 45%, var(--night) 92%); }
 .closing img { width: min(100%, 88vh); justify-self: center; }
 .closing > div { padding: 40px clamp(20px, 6vw, 112px) 40px 0; }
+[data-theme='dark'] .closing .black, html:not([data-theme='dark']) .closing .white { display: none; }
 .closing h2 { font-size: clamp(2.5rem, 5vw, 4.75rem); margin-bottom: 32px; }
 .closing ul { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 26px; color: #a9c4d4; }
 html[lang='en'] .closing [data-l='pt'], html[lang='pt-BR'] .closing [data-l='en'] { display: none; }

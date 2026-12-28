@@ -70,13 +70,17 @@ let intro = calm || scrolled() > 0.1 ? -1 : 0;   // -1: over
 let at = scrolled(), cur = intro < 0 ? frameAt(at) : 0;
 
 // ---- loading: the opening first, then one frame in ten, then the rest ----
-const blobs = [], maps = new Map(), busy = new Set();
+// there are two films: the black stand for the light theme, the white one for the dark theme
+const colour = () => (html.dataset.theme === 'dark' ? 'white' : 'black'), reels = { black: { blobs: [] }, white: { blobs: [] } };
+const url = (c, name) => `film/${c}/${small ? 'sm' : 'lg'}/${name}.webp`;
+let shown = colour(), { blobs } = reels[shown], stale = false;
+const maps = new Map(), busy = new Set();
 const range = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const queue = [...new Set(calm ? CHAPTERS.flatMap((c) => [c.f, c.to ?? c.f]) : [...range(HERO + 1, (i) => (intro < 0 ? Math.round(cur) : i)), ...range(LAST / 10 + 1, (i) => i * 10), ...range(LAST + 1, (i) => i)])];
+let queue = [...new Set(calm ? CHAPTERS.flatMap((c) => [c.f, c.to ?? c.f]) : [...range(HERO + 1, (i) => (intro < 0 ? Math.round(cur) : i)), ...range(LAST / 10 + 1, (i) => i * 10), ...range(LAST + 1, (i) => i)])];
 async function pull() {
   while (queue.length) {
-    const f = queue.shift();
-    try { const r = await fetch(`film/${small ? 'sm' : 'lg'}/${String(f).padStart(4, '0')}.webp`); if (r.ok) blobs[f] = await r.blob(); } catch { /* the nearest frame stands in */ }
+    const f = queue.shift(), mine = blobs;
+    try { const r = await fetch(url(shown, String(f).padStart(4, '0'))); if (r.ok) mine[f] = await r.blob(); } catch { /* the nearest frame stands in */ }
     wake();
   }
 }
@@ -86,8 +90,9 @@ function decode(f, dir) {
   const near = nearest(f, (i) => !!blobs[i]), want = [near, ...range(10, (d) => f + (d + 1) * dir), ...range(4, (d) => f - (d + 1) * dir)];
   for (const i of want) {
     if (!blobs[i] || maps.has(i) || busy.has(i) || busy.size > 5) continue;
+    const mine = blobs;
     busy.add(i);
-    createImageBitmap(blobs[i]).then((b) => maps.set(i, b), () => { blobs[i] = undefined; }).finally(() => { busy.delete(i); wake(); });
+    createImageBitmap(mine[i]).then((b) => { if (mine === blobs) maps.set(i, b); else b.close(); }, () => { mine[i] = undefined; }).finally(() => { busy.delete(i); wake(); });
   }
   for (const [i, b] of maps) if (Math.abs(i - f) > 16 && i !== near && i !== drawn) { b.close(); maps.delete(i); }
 }
@@ -111,10 +116,10 @@ function place(f) {
 }
 
 // the opening again, in two layers, so that each tile can move over the rest
-let base, img;
-if (!calm) Promise.all(['base', 'tiles'].map(async (n) => createImageBitmap(await (await fetch(`film/${small ? 'sm' : 'lg'}/${n}.webp`)).blob()))).then((l) => { [base, img] = l; wake(); }, () => { /* they stay still */ });
+const layers = (reel, c) => { if (!calm && !reel.img) Promise.all(['base', 'tiles'].map(async (n) => createImageBitmap(await (await fetch(url(c, n))).blob()))).then((l) => { [reel.base, reel.img] = l; wake(); }, () => { /* they stay still */ }); };
+layers(reels[shown], shown);
 function float() {
-  const moving = pose && img;
+  const { base, img } = reels[shown], moving = pose && img;
   ctx.clearRect(0, 0, px, px); ctx.drawImage(moving ? base : maps.get(HERO), 0, 0, px, px);
   if (!moving) return;
   film.hero.forEach(([x, y, w, h], i) => {
@@ -172,7 +177,8 @@ function tick(now) {
   const f = Math.round(cur); decode(f, forward ? 1 : -1);
   const show = nearest(f, (i) => maps.has(i));
   if (show === HERO) { float(); drawn = show; }
-  else if (show >= 0 && show !== drawn) { ctx.clearRect(0, 0, px, px); ctx.drawImage(maps.get(show), 0, 0, px, px); drawn = show; }
+  else if (show >= 0 && (show !== drawn || stale)) { ctx.clearRect(0, 0, px, px); ctx.drawImage(maps.get(show), 0, 0, px, px); drawn = show; }
+  if (show >= 0) stale = false;
   place(cur);
   if (drawn >= 0) attach(drawn);
   stage.dataset.glow = [0, 1].every((y) => !DARK.includes(CHAPTERS[bandAt(v, y)].id));
@@ -182,6 +188,19 @@ function tick(now) {
   if (DARK.includes(top) || $('.closing').getBoundingClientRect().top < 34) html.dataset.scene = 'night'; else delete html.dataset.scene;
   if (intro >= 0 || pose || resting || at !== goal || (drawn !== f && busy.size)) wake(); else last = 0;
 }
+// the other film, starting with what is on the screen; the old picture stays until it arrives
+function recolour() {
+  if (colour() === shown) return;
+  shown = colour(); ({ blobs } = reels[shown]); stale = true;
+  for (const b of maps.values()) b.close();
+  maps.clear();
+  const f = Math.round(cur), far = (i) => Math.abs(i - f), all = calm ? CHAPTERS.flatMap((c) => [c.f, c.to ?? c.f]) : range(LAST + 1, (i) => i).sort((a, b) => (far(a) > 12) - (far(b) > 12) || (a % 10 > 0) - (b % 10 > 0) || far(a) - far(b)), idle = !queue.length;
+  queue = [...new Set(all)].filter((i) => !blobs[i]);
+  layers(reels[shown], shown);
+  if (idle) range(8, pull);
+  wake();
+}
+new MutationObserver(recolour).observe(html, { attributeFilter: ['data-theme'] });
 function wake() { raf ||= requestAnimationFrame(tick); }
 const measure = () => { vw = html.clientWidth; vh = innerHeight; wake(); };
 addEventListener('scroll', wake, { passive: true });

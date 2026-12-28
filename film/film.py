@@ -6,7 +6,8 @@
   blender -b --factory-startup -P film/film.py -- closing FILE.png
   blender -b --factory-startup -P film/film.py -- save FILE.blend
 
-Then film/encode.sh makes the webp files.
+CASE=black (the default) or CASE=white in the environment is the colour of the stand: the site shows the
+black one in light mode and the white one in dark mode. Then film/encode.sh makes the webp files.
 The panel's screen is a hole (holdout): the site puts real HTML there, using the
 projection matrices written by "camera". Front = -Y, up = +Z, 1 unit = 5 cm.
 The frame numbers of each chapter are repeated in docs/site.js.
@@ -162,7 +163,7 @@ def svg(name, m, parent, size, y, line=None):
     return e_
 
 
-PLA = mat("pla", "12A9DE", .46)
+PLA = mat("pla", *{"black": ("1B1D20", .42), "white": ("F3F3F0", .5)}[os.environ.get("CASE", "black")])
 SILVER = mat("silver", "C9CCD2", .32, .9)
 GLASS = mat("glass", "030406", .07, 0, 1)
 CERAMIC = mat("ceramic", "F6F8FA", .26, 0, .8)
@@ -363,6 +364,9 @@ for f, z in ((0, -.99), (30, -.99), (50, -14)): K(floor, f, (0, 0, z))
 DAY = {face: 420, key: 560, fill: 170, strip: 520, edge: 260, rimv: 0, rimb: 0, moonl: 0, glow: 0}
 DIM = {face: 0, key: 14, fill: 6, strip: 40, edge: 40, rimv: 120, rimb: 520, moonl: 60, glow: 9}
 NIGHT = {face: 0, key: 6, fill: 6, strip: 60, edge: 60, rimv: 160, rimb: 900, moonl: 330, glow: 9}
+if os.environ.get("CASE", "black") == "black":  # black on a dark background needs a stronger outline
+    for L in (DIM, NIGHT):
+        for l in (strip, edge, rimv, rimb): L[l] *= 1.8
 for t, L, w in ((0, DAY, .36), (182, DAY, .36), (204, DIM, .02), (246, DIM, .02), (268, NIGHT, .02), (292, NIGHT, .02), (316, DAY, .36)):
     for l in DAY: KV(l.data, t, float(L[l]), "energy")
     KV(bg.inputs[1], t, w)
